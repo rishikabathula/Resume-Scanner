@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Resume Form</h1>
+        {% if success is not none %}
+            {% if success %}
+                <p>Form submitted successfully!</p>
+                <a href="{{ url_for('download_resume', resume_id=resume_id) }}" class="btn btn-primary">Download Resume</a>
+            {% else %}
+                <p>Form submission failed. Please try again later.</p>
+            {% endif %}
+        {% endif %}
+        <form action="{{ url_for('submit')}}" method="post">
+            <h2>Personal Information</h2>
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone No:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="address">Permanent Address:</label>
+                <textarea id="address" name="address" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="objective">Objective:</label>
+                <textarea id="objective" name="objective" rows="3" required></textarea>
+            </div>
+            <h2>Educational Qualification</h2>
+            <div class="form-group">
+                <label for="institutions">Institution Attended:</label>
+                <input type="text" id="institutions" name="institutions" required>
+            </div>
+            <div class="form-group">
+                <label for="year">Year of graduation:</label>
+                <input type="text" id="year" name="year" required>
+            </div>
+            <div class="form-group">
+                <label for="cgpa">CGPA:</label>
+                <input type="text" id="cgpa" name="cgpa" required>
+            </div>
+            <div class="form-group">
+                <label for="softskills">Soft Skills:</label>
+                <input type="text" id="softskills" name="softskills" required>
+            </div>
+            <div class="form-group">
+                <label for="languages">Hard Skills:</label>
+                <input type="text" id="languages" name="languages" required>
+            </div>
+            <div class="form-group">
+                <label for="experience">Previous Work Experience:</label>
+                <textarea id="experience" name="experience" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="achievements">Achievements and Awards Received:</label>
+                <textarea id="achievements" name="achievements" rows="4"></textarea>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>
